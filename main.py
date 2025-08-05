@@ -89,11 +89,25 @@ for N in [21, 200]:
         plt.grid(True)
         plt.show()
 
-
     #Passo 8: Análise de ERMS vs. Complexidade (Sem Regularização)
+
+    # Cria a figura e plota as linhas de erro
     plt.figure(figsize=(10, 6))
     plt.plot(graus_polinomio, erms_treino_lista, 'bo-', label='ERMS de Treinamento')
     plt.plot(graus_polinomio, erms_teste_lista, 'ro-', label='ERMS de Teste')
+
+    # Adiciona os valores de ERMS como texto no gráfico
+    # Loop para adicionar os valores da lista de treino (azul)
+    for m, erms in zip(graus_polinomio, erms_treino_lista):
+        # O texto será posicionado um pouco acima do ponto azul
+        plt.text(m, erms + 0.1, f'{erms:.3f}', ha='center', va='bottom', color='blue', fontsize=10)
+
+    # Loop para adicionar os valores da lista de teste (vermelho)
+    for m, erms in zip(graus_polinomio, erms_teste_lista):
+        # O texto será posicionado um pouco abaixo do ponto vermelho
+        plt.text(m, erms - 0.1, f'{erms:.3f}', ha='center', va='top', color='red', fontsize=10)
+
+    # Configurações do gráfico
     plt.title(f'ERMS vs. Complexidade do Modelo para N={N}')
     plt.xlabel('Grau do Polinômio (M)')
     plt.ylabel('ERMS')
